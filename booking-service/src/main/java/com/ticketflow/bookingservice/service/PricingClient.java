@@ -39,7 +39,7 @@ public class PricingClient {
                 .setPromoCode("")
                 .build();
 
-        return pricingStub.withDeadlineAfter(300, TimeUnit.MILLISECONDS).getPrice(request);
+        return pricingStub.withDeadlineAfter(5000, TimeUnit.MILLISECONDS).getPrice(request);
     }
 
     public GetPriceResponse getPriceFallback(String sessionId, String category, int quantity, Throwable t) {

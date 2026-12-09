@@ -36,7 +36,7 @@ public class InventoryClient {
                 .setQuantity(quantity)
                 .build();
 
-        return inventoryStub.withDeadlineAfter(500, TimeUnit.MILLISECONDS).reserveSeats(request);
+        return inventoryStub.withDeadlineAfter(5000, TimeUnit.MILLISECONDS).reserveSeats(request);
     }
 
     public ReserveSeatsResponse reserveSeatsFallback(String reservationId, String sessionId, String category, int quantity, Throwable t) {
@@ -48,6 +48,6 @@ public class InventoryClient {
                 .setReservationId(reservationId)
                 .build();
 
-        inventoryStub.withDeadlineAfter(500, TimeUnit.MILLISECONDS).releaseSeats(request);
+        inventoryStub.withDeadlineAfter(5000, TimeUnit.MILLISECONDS).releaseSeats(request);
     }
 }
